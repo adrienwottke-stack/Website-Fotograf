@@ -11,7 +11,7 @@ import {first,collection,biography,photo} from '../data/portfolio';
   <section class="wrap biography window-biography"><h2>Wie aus einer Idee<br />mein Weg wurde.</h2><div class="biography-text window-sheet">{biography.slice(0,6).map(p=><p>{p}</p>)}</div></section>
   <div class="wrap"><div class="work-image window-work-image"><MediaImage image={collection('sandro')[1]} role="display" sizes="90vw" /></div></div>
   <section class="wrap biography window-biography"><h2>Dranbleiben.<br />Ausprobieren.<br />Weiterkommen.</h2><div class="biography-text window-sheet">{biography.slice(6).map(p=><p>{p}</p>)}<p class="bio-note">Dieser Text stammt von mir. Rechtschreibung und Satzbau wurden mit KI geglättet.</p></div></section>
-  <section class="window-quote"><blockquote class="wrap">„Meine Kreativität und schnelles Umdenken sind meine größte Waffe.“</blockquote></section>
+  <section id="zitat" class="window-quote"><blockquote class="wrap">„Meine Kreativität und schnelles Umdenken sind meine größte Waffe.“</blockquote></section>
   <ContactBanner />
   </div>
 </Base>
