@@ -57,7 +57,7 @@ html[data-review-tone='dark'] .pilot-backdrop svg { opacity:.7; }
 html[data-review-tone='dark'] body[data-middlepage] :is(.editorial-page,.film-section,.project-section,.project-section__header,.portfolio-content,.logo-marquee) { background:var(--review-surface); color:var(--review-text); }
 html[data-review-tone='dark'] body[data-middlepage='home'] .middlepage :is(.theme-scene__heading h2,.theme-scene__label,.service-row h3) { color:#c8dccc; }
 html[data-review-tone='dark'] .theme-scene { --theme-forest:#c8dccc; }
-html[data-review-tone='dark'] :is(.section--dark,.window-dark,.window-quote,.work-films) { background:#172120; color:var(--review-text); }
+html[data-review-tone='dark'] :is(.section--dark,.window-dark,.work-films) { background:#172120; color:var(--review-text); }
 html[data-review-tone='dark'] .editorial-page--about .window-about-head__copy { background:var(--window-forest); color:var(--window-on-forest); }
 html[data-review-tone='dark'] :is(.window-dark .page-kicker,.window-dark .text-link) { color:var(--review-text); }
 html[data-review-tone='dark'] :is(.button,.header-contact,.film-showcase__play,.film-section__heading,.film-play,.play-icon,.gallery-enlarge,.skip-link) { color:var(--review-accent-ink); }

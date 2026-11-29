@@ -34,11 +34,6 @@ body[data-middlepage] .middlepage {
   box-shadow: 0 0 0 1px var(--window-edge), 0 22px 65px var(--middlepage-shadow-color);
 }
 
-body[data-middlepage] .middlepage:has(> :is(.editorial-page--flush-end, .home-services:last-child, .portfolio-outro:last-child)) {
-  border-end-start-radius: 0;
-  border-end-end-radius: 0;
-}
-
 body[data-middlepage='home'] .middlepage #entdecken {
   border-bottom: 1px solid var(--window-edge);
   background: var(--window-white);
@@ -85,7 +80,7 @@ body[data-middlepage='home'] .middlepage .about-teaser__copy {
   --window-contour-offset: 8px;
 }
 body[data-middlepage='home'] .middlepage .about-teaser__copy,
-.editorial-page--about :is(.window-about-head__copy, .biography-text.window-sheet) {
+.editorial-page--about :is(.window-about-head__copy, .biography-text.window-sheet, .window-quote) {
   background: var(--window-forest);
   color: var(--window-on-forest);
 }

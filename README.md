@@ -82,3 +82,19 @@ Sandros Geschichte stammt aus seinem gelieferten PDF; Rechtschreibung und Satzba
 Vor einer Veröffentlichung: Gestaltung und Auswahl rückmelden, Projektrollen/Credits und Medienfreigaben bestätigen, persönliche Textstellen prüfen, Betreiberangaben/Hosting/Domain festlegen. Das vorbereitete Sanity-Verzeichnis ist weiterhin eine Grundlage für eine spätere Redaktion und noch nicht angebunden.
 
 `KONZEPT.md`, `LIEFERLISTE.md` und `PLAN-CMS.md` sind historische August-Unterlagen. Bei Abweichungen gelten das aktuelle Briefing, der beauftragte Entwurf und das Designsystem vom 29.10.2026.
+
+### Kundenstimmen auf der Startseite
+
+Die freigegebenen Angaben in `src/data/testimonials.json` eintragen. `name` ist der Anzeigename, `stars` eine ganze Zahl von 1 bis 5. `quote` ist optional. Für jede weitere Stimme ein weiteres Objekt ergänzen. Die Anzeige übernimmt die Reihenfolge aus der Datei.
+
+```json
+[
+  {
+    "name": "[Freigegebener Anzeigename]",
+    "stars": 5,
+    "quote": "[Optionaler Originalwortlaut]"
+  }
+]
+```
+
+Die Startseite übernimmt die Einträge beim nächsten Build. Solange die Liste leer ist, bleibt der Abschnitt ausgeblendet.
