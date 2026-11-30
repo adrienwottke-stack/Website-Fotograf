@@ -10,9 +10,12 @@ const keys = [
   'CONTACT_TO_EMAIL', 'CONTACT_ALLOWED_ORIGINS', 'CONTACT_SMTP_LOCAL_TEST', 'NODE_ENV',
 ];
 
-export const POST: APIRoute = context => handleContact({
-  request: context.request,
-  clientAddress: context.clientAddress,
-  recipient: contactEmail,
-  env: Object.fromEntries(keys.map(key => [key, getSecret(key)])),
-});
+export const POST: APIRoute = context => {
+  const workers = (context.locals as { runtime?: { env: Record<string, unknown> } }).runtime;
+  return handleContact({
+    request: context.request,
+    clientAddress: context.clientAddress,
+    recipient: contactEmail,
+    env: workers?.env ?? Object.fromEntries(keys.map(key => [key, getSecret(key)])),
+  });
+};

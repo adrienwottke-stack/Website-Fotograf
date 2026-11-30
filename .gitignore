@@ -26,6 +26,11 @@ sanity/.sanity/
 .env.*
 !.env.example
 
+# Cloudflare Worker local bindings and credentials.
+/.dev.vars
+/.dev.vars.*
+/.wrangler/
+
 # Mailzugang bleibt lokal; nur die leere Vorlage wird versioniert.
 .env
 .env.*

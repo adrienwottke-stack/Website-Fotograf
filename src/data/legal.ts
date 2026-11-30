@@ -12,9 +12,13 @@ export const provider = {
   email: contactEmail,
 };
 
-// Hosting der Website. Bei einem späteren Wechsel (z. B. eigene Domain bei anderem
-// Anbieter) hier und im Datenschutz anpassen.
-export const hosting = {
+export const isCloudflare = import.meta.env.PUBLIC_SITE_HOST === 'cloudflare';
+
+export const hosting = isCloudflare ? {
+  name: 'Cloudflare, Inc.',
+  address: '101 Townsend St., San Francisco, CA 94107, USA',
+  privacyUrl: 'https://www.cloudflare.com/privacypolicy/',
+} : {
   name: 'Vercel Inc.',
   address: '440 N Barranca Ave #4133, Covina, CA 91723, USA',
   privacyUrl: 'https://vercel.com/legal/privacy-policy',

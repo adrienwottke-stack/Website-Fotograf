@@ -1,0 +1,26 @@
+[
+  {
+    "item": "Zixspeed",
+    "route": "/hero-landschaft",
+    "width": 375,
+    "theme": "light",
+    "clicks": [],
+    "focus": ".film-stage .film-card[data-title=\"Zixspeedracing\"] .film-card__caption > strong >> nth=-1",
+    "rule": "lines",
+    "reference": "",
+    "value": "Zixspeed|racing",
+    "expect": "Exakte Verteilung der Zeichen auf die sichtbaren Zeilen"
+  },
+  {
+    "item": "Zixspeed",
+    "route": "/hero-landschaft",
+    "width": 375,
+    "theme": "light",
+    "clicks": [],
+    "focus": ".film-stage .film-card[data-title=\"Zixspeedracing\"] .film-card__caption > strong >> nth=0",
+    "rule": "lines",
+    "reference": "",
+    "value": "Zixspeedracing",
+    "expect": "Exakte Verteilung der Zeichen auf die sichtbaren Zeilen"
+  }
+]

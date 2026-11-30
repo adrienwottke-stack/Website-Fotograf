@@ -1,0 +1,74 @@
+[
+  {
+    "item": "kxxma",
+    "route": "/arbeiten/kxxma",
+    "width": 375,
+    "theme": "light",
+    "clicks": [],
+    "focus": ".media-gallery",
+    "rule": "row-edges",
+    "reference": ".media-gallery__item:not(.media-gallery__item--film)",
+    "value": "last-single",
+    "expect": "Alle Fotoreihen schließen links und rechts an der Galerieaußenkante. Nur die letzte einzelne Fotovorschau darf rechts Freiraum lassen."
+  },
+  {
+    "item": "kxxma",
+    "route": "/arbeiten/kxxma",
+    "width": 1280,
+    "theme": "light",
+    "clicks": [],
+    "focus": ".media-gallery",
+    "rule": "row-edges",
+    "reference": ".media-gallery__item:not(.media-gallery__item--film)",
+    "value": "last-single",
+    "expect": "Alle Fotoreihen schließen links und rechts an der Galerieaußenkante. Nur die letzte einzelne Fotovorschau darf rechts Freiraum lassen."
+  },
+  {
+    "item": "kekila",
+    "route": "/arbeiten/kekila",
+    "width": 375,
+    "theme": "light",
+    "clicks": [],
+    "focus": ".media-gallery",
+    "rule": "row-edges",
+    "reference": ".media-gallery__item:not(.media-gallery__item--film)",
+    "value": "last-single",
+    "expect": "Alle Fotoreihen schließen links und rechts an der Galerieaußenkante. Nur die letzte einzelne Fotovorschau darf rechts Freiraum lassen."
+  },
+  {
+    "item": "kekila",
+    "route": "/arbeiten/kekila",
+    "width": 1280,
+    "theme": "light",
+    "clicks": [],
+    "focus": ".media-gallery",
+    "rule": "row-edges",
+    "reference": ".media-gallery__item:not(.media-gallery__item--film)",
+    "value": "last-single",
+    "expect": "Alle Fotoreihen schließen links und rechts an der Galerieaußenkante. Nur die letzte einzelne Fotovorschau darf rechts Freiraum lassen."
+  },
+  {
+    "item": "zixspeedracing",
+    "route": "/arbeiten/zixspeedracing",
+    "width": 375,
+    "theme": "light",
+    "clicks": [],
+    "focus": ".media-gallery",
+    "rule": "row-edges",
+    "reference": ".media-gallery__item:not(.media-gallery__item--film)",
+    "value": "last-single",
+    "expect": "Alle Fotoreihen schließen links und rechts an der Galerieaußenkante. Nur die letzte einzelne Fotovorschau darf rechts Freiraum lassen."
+  },
+  {
+    "item": "zixspeedracing",
+    "route": "/arbeiten/zixspeedracing",
+    "width": 1280,
+    "theme": "light",
+    "clicks": [],
+    "focus": ".media-gallery",
+    "rule": "row-edges",
+    "reference": ".media-gallery__item:not(.media-gallery__item--film)",
+    "value": "last-single",
+    "expect": "Alle Fotoreihen schließen links und rechts an der Galerieaußenkante. Nur die letzte einzelne Fotovorschau darf rechts Freiraum lassen."
+  }
+]

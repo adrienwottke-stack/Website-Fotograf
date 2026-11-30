@@ -12,6 +12,8 @@ Adrien hat am 27.10.2026 beauftragt, die gelieferte Drive-Basis als eigenes Obsi
 
 ## Maßstab für jede Änderung
 
+Für neue Feedbackrunden gibt es den lokalen [Agentenworkflow mit Startbefehlen](workflow/README.md). Die [Auswertung des Sandro-Verlaufs bis 26.11.2026](analyse/workflow-2026-11-26/AUSWERTUNG.md) dokumentiert die Ursachen wiederholter Rückmeldungen und die daraus abgeleiteten Prüfkriterien.
+
 - Sandros Briefing und dokumentierte Vorlieben von unseren Texten, Bildauswahlen und Animationen unterscheiden. Aktueller Code ist kein Beleg für einen zusätzlichen Kundenwunsch.
 - Den Auftrag gegen die relevanten Leitplanken (10) abgleichen. Bewusste neue Nutzerentscheidungen haben Vorrang; Abweichungen von belegten Kundenvorgaben kurz benennen.
 - Adrien will schnelle, sichtbare Iterationen. Gezielt ändern, lokal zeigen und nur die betroffenen Wege kurz prüfen. Keine ausgedehnten Prüfserien ohne konkreten Anlass.

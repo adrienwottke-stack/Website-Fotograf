@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sandro-mondini",
+  "main": "./.cache/cloudflare-site/_worker.js/index.js",
+  "compatibility_date": "2026-11-30",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./.cache/cloudflare-site",
+    "binding": "ASSETS"
+  },
+  "send_email": [
+    { "name": "CONTACT_EMAIL" }
+  ]
+}
