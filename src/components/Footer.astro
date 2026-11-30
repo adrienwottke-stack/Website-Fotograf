@@ -80,11 +80,13 @@ const year = new Date().getFullYear();
     .quiet-footer__socials { margin-top: 32px; }
   }
   @media (max-width: 600px) {
-    .site-footer.site-footer--quiet { padding-block: 72px 28px; }
-    .quiet-footer__row { row-gap: 16px; }
-    .quiet-footer__brand { font-size: 29px; margin-bottom: 12px; }
-    .quiet-footer__nav a { font-size: 11px; gap: 6px; }
+    .site-footer.site-footer--quiet { padding-block: 42px 22px; }
+    .quiet-footer__row { row-gap: 8px; }
+    .quiet-footer__brand { font-size: 29px; margin-bottom: 4px; }
+    .quiet-footer__nav a { font-size: 12px; gap: 6px; }
     .quiet-footer__nav svg { width: 15px; height: 15px; }
-    .quiet-footer__legal { margin-top: 24px; }
+    .quiet-footer__socials { gap: clamp(8px, 2.5vw, 10px); margin-top: 20px; }
+    .quiet-footer__socials .quiet-footer__contact { padding-inline: clamp(12px, 4.5vw, 20px); }
+    .quiet-footer__legal { margin-top: 16px; }
   }
 </style>

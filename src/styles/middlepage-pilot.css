@@ -31,7 +31,7 @@ body[data-middlepage] .middlepage {
   border-radius: var(--middlepage-radius);
   background: var(--window-white);
   color: var(--ink);
-  box-shadow: 0 0 0 1px var(--window-edge), 0 22px 65px var(--middlepage-shadow-color);
+  box-shadow: 0 0 0 1px var(--middlepage-contour, var(--window-edge)), 0 22px 65px var(--middlepage-shadow-color);
 }
 
 body[data-middlepage='home'] .middlepage #entdecken {

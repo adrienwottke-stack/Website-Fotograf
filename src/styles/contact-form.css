@@ -1,11 +1,18 @@
 .contact-honeypot { display: none; }
+.enquiry { color-scheme: dark; --muted: #d6e4dc; }
+.enquiry .field :is(input, textarea) { color: inherit; border-bottom-color: #a8bdb0; }
+.enquiry .field :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
 .enquiry .field-hint { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
-.enquiry > .button { grid-column: 1 / -1; }
+.enquiry .form-note a { text-decoration: underline; text-underline-offset: .18em; }
+.enquiry > .button { grid-column: 1 / -1; color: var(--review-accent-ink, #2a2f33); }
+.enquiry > .button:hover { background: var(--window-on-forest); color: var(--review-accent-ink, #2a2f33); }
+.enquiry > .button:focus-visible { outline-color: var(--window-on-forest); }
 .enquiry .button:disabled { cursor: wait; opacity: .65; }
 .form-status {
   grid-column: 1 / -1;
   padding: 25px;
   background: var(--butter);
+  color: var(--ink);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
@@ -13,4 +20,9 @@
 .form-status h3 { font-size: clamp(23px, 3vw, 30px); }
 .form-status p { font-size: 14px; margin-top: 12px; max-width: 56ch; }
 .form-status[data-state="error"] { border-left: 4px solid var(--ink); }
-.form-status:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
+.form-status:focus-visible { outline: 2px solid var(--window-on-forest); outline-offset: 5px; }
+
+@media (max-width: 700px) {
+  .enquiry > .button { gap: 12px; padding-inline: 18px; }
+  .enquiry [data-submit-label] { font-size: 17px; }
+}

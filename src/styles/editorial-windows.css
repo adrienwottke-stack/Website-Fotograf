@@ -55,7 +55,14 @@
 .window-contact-layout { grid-template-columns:.85fr 1.15fr; gap:6vw; padding-bottom:10px; }
 .window-contact-layout .contact-aside { padding-top:10px; }
 .window-contact-layout .contact-aside__photo { height:auto; aspect-ratio:3/2; border-radius:var(--window-radius); margin-top:38px; }
-.window-contact-layout .enquiry { background:var(--paper); padding:var(--window-pad); border-radius:var(--window-radius); gap:24px; min-width:0; }
+.window-contact-layout .enquiry {
+  background: var(--window-forest);
+  color: var(--window-on-forest);
+  padding: clamp(20px, 2.6vw, 42px) var(--window-pad);
+  border-radius: var(--window-radius);
+  gap: 24px;
+  min-width: 0;
+}
 .window-contact-layout .enquiry .field { min-width:0; }
 .window-contact-layout .enquiry .button { justify-self:start; }
 @media (width > 900px) {
@@ -121,6 +128,6 @@
   .window-contact-head .lead { font-size:17px; }
   .window-contact-layout .contact-aside { display:block; }
   .window-contact-layout .contact-aside__photo { margin-top:28px; }
-  .window-contact-layout .enquiry { gap:23px; padding:25px; }
+  .window-contact-layout .enquiry { gap:23px; padding-inline:25px; }
   .window-contact-layout .field { grid-column:1/-1; }
 }

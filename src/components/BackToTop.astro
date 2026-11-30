@@ -6,6 +6,7 @@
   .back-to-top{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(var(--back-to-top-bottom,18px) + env(safe-area-inset-bottom,0px));z-index:50;display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid #2a2f331a;border-radius:50%;background:#fff;color:#2a2f33;box-shadow:0 3px 14px #20252926;cursor:pointer}
   .back-to-top:hover{background:#fffdf6}
   .back-to-top:focus-visible{outline:3px solid #294b3d;outline-offset:4px}
+  .back-to-top[data-form-overlap]{visibility:hidden}
   @media print{.back-to-top{display:none}}
 </style>
 
@@ -17,24 +18,38 @@
     cancelAnimationFrame(frame);
     controller = new AbortController();
     const button=document.querySelector<HTMLButtonElement>('[data-back-to-top]');
-    button?.addEventListener('click', () => {
+    if (!button) return;
+    button.addEventListener('click', () => {
       window.scrollTo({ top:0, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     }, { signal:controller.signal });
     const controls=document.querySelector<HTMLElement>('.hero-ring-controls');
-    if(controls && button){
+    const form=document.querySelector<HTMLFormElement>('#enquiry');
+    if(controls || form){
       const signal = controller.signal;
-      // A fixed offset can land on the arrow at different viewport heights.
-      // Move above its actual row only while that row occupies the bottom edge.
+      const mobile = matchMedia('(max-width:700px)');
       const placeButton = () => {
         frame = 0;
-        const row = controls.getBoundingClientRect();
-        const nearBottom = matchMedia('(max-width:700px)').matches &&
-          row.top < innerHeight && row.bottom > innerHeight - 88;
-        button.style.setProperty('--back-to-top-bottom', `${nearBottom ? Math.max(18, innerHeight - row.top + 12) : 18}px`);
+        if (controls) {
+          const row = controls.getBoundingClientRect();
+          const nearBottom = mobile.matches && row.top < innerHeight && row.bottom > innerHeight - 88;
+          button.style.setProperty('--back-to-top-bottom', `${nearBottom ? Math.max(18, innerHeight - row.top + 12) : 18}px`);
+        }
+        if (form) {
+          const surface = form.getBoundingClientRect();
+          const bounds = button.getBoundingClientRect();
+          button.toggleAttribute('data-form-overlap', mobile.matches &&
+            surface.left < bounds.right && surface.right > bounds.left &&
+            surface.top < bounds.bottom && surface.bottom > bounds.top);
+        }
       };
       const schedule = () => { if(!frame) frame=requestAnimationFrame(placeButton); };
       addEventListener('scroll', schedule, { passive:true, signal });
       addEventListener('resize', schedule, { passive:true, signal });
+      if (form) {
+        const observer = new ResizeObserver(schedule);
+        observer.observe(form);
+        signal.addEventListener('abort', () => observer.disconnect(), { once:true });
+      }
       document.fonts.ready.then(() => { if(!signal.aborted) schedule(); });
       placeButton();
     }

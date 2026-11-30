@@ -140,7 +140,6 @@ body:has([data-hero-two-page]) .header-contact:hover {
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid rgb(255 253 246 / 45%);
   border-radius: 13px;
   background: var(--ink);
   box-shadow: 0 18px 38px rgb(15 24 19 / 25%);

@@ -43,7 +43,12 @@
 .portfolio-backdrop--scroll::after {
   background: linear-gradient(180deg, rgb(22 29 27 / 28%), rgb(22 29 27 / 48%) 55%, var(--ink) 100%);
 }
-.portfolio-page[data-middlepage] .middlepage--gallery { margin-top: 14px; }
+.portfolio-page[data-middlepage] .middlepage--gallery {
+  --middlepage-contour: transparent;
+  margin-top: 14px;
+  /* The clipped hero and outro edges must blend with their own surface color. */
+  background: var(--window-forest, #294b3d);
+}
 .portfolio-hero {
   position: relative;
   isolation: isolate;
