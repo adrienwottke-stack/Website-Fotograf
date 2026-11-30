@@ -316,9 +316,6 @@ main:focus{
   display:inline-flex;
   min-height:30px
 }
-.draft-label{
-  color:var(--muted)
-}
 .hero{
   padding-bottom:70px;
   max-width:1800px;

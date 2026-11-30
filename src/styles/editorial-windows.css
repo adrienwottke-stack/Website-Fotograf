@@ -49,8 +49,6 @@
 .window-service__copy { position:relative; z-index:1; margin:45px 0 0 -32px; box-shadow:0 0 0 1px rgba(42,47,51,.13); }
 .window-service:nth-child(even) .window-service__copy { margin:45px -32px 0 0; }
 .window-service h2 { font-size:clamp(36px,4.25vw,64px); overflow-wrap:break-word; }
-.editorial-page--services .faq-layout { gap:6vw; }
-.editorial-page--services .price-note { padding-bottom:20px; }
 .window-contact-head { gap:6vw; align-items:end; }
 .window-contact-head h1 { font-size:clamp(58px,8.3vw,128px); line-height:.96; }
 .window-contact-head .lead { font-size:18px; max-width:38ch; }

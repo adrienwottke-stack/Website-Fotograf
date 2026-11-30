@@ -14,7 +14,7 @@ const cover = (project: Project) => !overview && project.slug === 'kxxma' ? proj
       <div class="project-index__image project-index__cover">
         <MediaImage image={cover(project)} role="editorial" sizes={overview ? '(max-width: 700px) 85vw, (max-width: 1100px) 40vw, 27vw' : '(max-width: 700px) 100vw, 80vw'} position={focus[project.slug]} />
       </div>
-      <div class="project-index__caption">
+      <div class:list={['project-index__caption', { wrap: !overview }]}>
         <h3 class="project-index__title">
           {project.slug === 'zixspeedracing' ? <>Zixspeed<wbr />racing</> : project.name}
         </h3>

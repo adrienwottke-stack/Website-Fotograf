@@ -1,7 +1,7 @@
 /* Shared native-ratio cards; the same curated pool appears on Start and Arbeiten. */
 .film-section{background:var(--window-white,#fff);color:var(--ink);scroll-margin-top:28px}
-.film-section__heading{display:flex;align-items:center;justify-content:space-between;gap:28px;padding-block:32px;background:var(--yellow);color:#2a2f33;border-block:1px solid var(--window-edge,var(--line))}
-.film-section__heading h2{font-size:clamp(48px,6vw,88px)}
+.film-section__heading{display:flex;align-items:last baseline;justify-content:space-between;gap:28px;padding-block:32px;background:var(--yellow);color:#2a2f33;border-block:1px solid var(--window-edge,var(--line))}
+.film-section__heading h2{font-size:clamp(48px,6vw,88px);margin-inline-start:-.06em}
 .film-section__heading p{max-width:40ch;font-size:14px;line-height:1.6}
 .film-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:38px 26px}
 .film-showcase{padding-block:38px 56px}
