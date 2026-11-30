@@ -1,9 +1,90 @@
 ---
 import { film, mainFilmKeys } from '../data/portfolio';
+import ControlIcon from './ControlIcon.astro';
 import FilmCard from './FilmCard.astro';
 import '../styles/film-section.css';
 ---
-<section id="filme" class="film-section" aria-labelledby="film-section-title">
+<section id="filme" class="film-section" aria-labelledby="film-section-title" data-film-carousel>
   <header class="film-section__heading wrap"><h2 id="film-section-title">Film.</h2><p>Events, Motorsport, Social Content und Hochzeiten.<br />Hier siehst du eine Auswahl meiner Filme.</p></header>
-  <div class="film-showcase film-grid film-grid--main wrap">{mainFilmKeys.map(key => <FilmCard film={film(key)} />)}</div>
+  <div class="film-showcase wrap">
+    <div class="film-showcase__controls" data-film-controls hidden>
+      <button type="button" class="film-showcase__arrow" data-film-prev aria-controls="film-reihe" aria-label="Vorheriger Film" aria-disabled="true"><ControlIcon name="left" /></button>
+      <button type="button" class="film-showcase__arrow" data-film-next aria-controls="film-reihe" aria-label="Nächster Film"><ControlIcon name="right" /></button>
+    </div>
+    <div id="film-reihe" class="film-showcase__viewport film-grid film-grid--main" data-film-viewport tabindex="0" role="region" aria-label="Filmreihe">
+      {mainFilmKeys.map(key => <FilmCard film={film(key)} />)}
+    </div>
+  </div>
 </section>
+
+<script>
+  let controller: AbortController | undefined;
+
+  function initFilmCarousel() {
+    controller?.abort();
+    controller = new AbortController();
+    const { signal } = controller;
+
+    const carousel = document.querySelector('[data-film-carousel]');
+    if (!carousel) return;
+    const viewport = carousel.querySelector<HTMLElement>('[data-film-viewport]')!;
+    const controls = carousel.querySelector<HTMLElement>('[data-film-controls]')!;
+    const previous = carousel.querySelector<HTMLButtonElement>('[data-film-prev]')!;
+    const next = carousel.querySelector<HTMLButtonElement>('[data-film-next]')!;
+    const first = viewport.firstElementChild;
+    if (!first) return;
+
+    let requestedLeft: number | null = null;
+    const maxScroll = () => Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    const updateControls = () => {
+      const max = maxScroll();
+      const left = requestedLeft ?? viewport.scrollLeft;
+      controls.hidden = max <= 1;
+      previous.setAttribute('aria-disabled', String(left <= 1));
+      next.setAttribute('aria-disabled', String(left >= max - 1));
+    };
+    const step = (direction: number) => {
+      const current = requestedLeft ?? viewport.scrollLeft;
+      const max = maxScroll();
+      if ((direction < 0 && current <= 1) || (direction > 0 && current >= max - 1)) return;
+
+      const gap = parseFloat(getComputedStyle(viewport).columnGap);
+      const stride = first.getBoundingClientRect().width + gap;
+      const left = Math.min(max, Math.max(0, (Math.round(current / stride) + direction) * stride));
+      // Follow the pending destination during repeated clicks.
+      requestedLeft = left;
+      viewport.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      updateControls();
+    };
+    const resetDestination = () => {
+      requestedLeft = null;
+      updateControls();
+    };
+
+    previous.addEventListener('click', () => step(-1), { signal });
+    next.addEventListener('click', () => step(1), { signal });
+    viewport.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      step(event.key === 'ArrowLeft' ? -1 : 1);
+    }, { signal });
+    viewport.addEventListener('scroll', () => {
+      if (requestedLeft !== null && Math.abs(viewport.scrollLeft - requestedLeft) <= 1) requestedLeft = null;
+      updateControls();
+    }, { signal, passive: true });
+    viewport.addEventListener('scrollend', resetDestination, { signal });
+    viewport.addEventListener('pointerdown', resetDestination, { signal, passive: true });
+    viewport.addEventListener('wheel', resetDestination, { signal, passive: true });
+
+    const observer = new ResizeObserver(resetDestination);
+    observer.observe(viewport);
+    observer.observe(first);
+    signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+    updateControls();
+  }
+
+  initFilmCarousel();
+  document.addEventListener('astro:page-load', initFilmCarousel);
+  document.addEventListener('astro:before-swap', () => controller?.abort());
+</script>
